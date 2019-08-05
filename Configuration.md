@@ -10,21 +10,24 @@ The AEM CIF Core Components connect to a Magento via GraphQL that has to be conf
      - Keep the `default` service identifier or set something custom. Make sure to use the same value in step 2) below.
      - For _GraphQL Service URL_ enter the URL of your Magento GraphQL endpoint (usually `https://hostname/graphql`)
      - If you use this project together with the [AEM Commerce connector for Magento](https://github.com/adobe/commerce-cif-connector) this has to be configured only once.
+     - With Default HTTP method you can define whether the underlying HTTP client will send GET or POST requests. Starting with version 2.3.2, Magento supports and can cache some GraphQL queries when using GET.
 
-2. Link your AEM site with the GraphQL client instance
+2. Configuration of the connector
 
-   - Go to http://localhost:4502/crx/de/index.jsp
-   - Navigate to the page root node e.g. /content/venia/jcr:content for the Venia sample page
-   - Add a property `cq:graphqlClient` with the value of the service identifier of step 1
-   - You can also add a property `cq:magentoStore` with the code of your Magento store view if it's not "default"
+    * Go to http://localhost:4502/system/console/configMgr
+    * Look for CIF Catalog Magento GraphQL Configuration Factory
+    * Create a child configuration
+      * For Magento GraphQL Service Identifier enter the ID of the GraphQL client you already configured (see "pre-requisites")
 
-3. Assign the Magento root category to your website
 
-   - Go to AEM Sites console http://localhost:4502/sites.html/
-   - Navigate to the catalog page with your site structure e.g. /content/venia/us/en/products for the Venia sample page
-   - Select the catalog page and open page properties
-   - Select the Commerce tab
-   - Enter the root category id of your Magento catalog the site should be assigned or use the category picker select any other category
+3. Binding of product catalog to AEM resource tree
+
+   - Go to AEM Commerce product console (http://localhost:4502/aem/products.html/var/commerce/products)
+   * Click on Create > Bind Products
+   * Enter Title, unique name and select magento-graphql as commerce provider
+   * For Magento store view enter the code of the Magento store view you want to use or keep "default"
+   * For Root category id enter the ID of the Magento root category you want to define as the root of that binding
+   * For Project, you can select the ID of the connector instance you created in the previous step
 
 ## Multi store / site configuration
 
